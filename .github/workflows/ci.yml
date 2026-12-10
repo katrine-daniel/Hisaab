@@ -66,10 +66,11 @@ jobs:
         run: |
           PORT=4000 node apps/api/dist/main.js &
           for i in $(seq 1 30); do curl -sf http://localhost:4000/api/health && break; sleep 1; done
-          curl -sf http://localhost:4000/api/invoices/summary | tee summary.json
+          curl -sf http://localhost:4000/api/invoices/summary > summary.json
+          cat summary.json; echo
           node -e "
-            const s = require('./summary.json');
-            const c = s.counts;
-            if (c.draft !== 1 || c.paid !== 1 || c.overdue < 1 || s.outstanding <= 0) {
-              console.error('Unexpected summary for the demo data'); process.exit(1);
+            const { counts } = require('./summary.json');
+            const expected = { draft: 1, cancelled: 0, paid: 1, partially_paid: 2, due: 2, overdue: 1 };
+            if (JSON.stringify(counts) !== JSON.stringify(expected)) {
+              console.error('Expected counts', expected, 'but got', counts); process.exit(1);
             }"
