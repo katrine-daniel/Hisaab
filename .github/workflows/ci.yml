@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   verify:
+    name: build, lint, typecheck and test
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -29,3 +30,46 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
+
+  database:
+    name: database and API against PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: hisaab
+          POSTGRES_PASSWORD: hisaab
+          POSTGRES_DB: hisaab
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U hisaab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hisaab:hisaab@localhost:5432/hisaab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Apply migrations
+        run: npm run migrate:deploy -w @hisaab/db
+      - name: Seed demo data
+        run: npm run seed -w @hisaab/db
+      - name: Query the API
+        run: |
+          PORT=4000 node apps/api/dist/main.js &
+          for i in $(seq 1 30); do curl -sf http://localhost:4000/api/health && break; sleep 1; done
+          curl -sf http://localhost:4000/api/invoices/summary | tee summary.json
+          node -e "
+            const s = require('./summary.json');
+            const c = s.counts;
+            if (c.draft !== 1 || c.paid !== 1 || c.overdue < 1 || s.outstanding <= 0) {
+              console.error('Unexpected summary for the demo data'); process.exit(1);
+            }"
