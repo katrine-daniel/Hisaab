@@ -55,7 +55,7 @@ async function main(): Promise<void> {
     { number: 'PNS-003', customer: delhiBakers, issued: -30, termsDays: 30, state: 'issued', lines: [['Menu boards', '4', 2_500, 18], ['Window vinyl (sq ft)', '42.5', 90, 18]], payments: [[-20, 5_000, 'bank_transfer']] },
     { number: 'PNS-004', customer: mehta, issued: -10, termsDays: 15, state: 'issued', lines: [['Glow sign board', '1', 18_500, 18]], payments: [] },
     { number: 'PNS-005', customer: sharma, issued: -5, termsDays: 30, state: 'issued', lines: [['Pamphlets (1000)', '5', 1_400, 5]], payments: [] },
-    { number: 'PNS-006', customer: gupta, issued: -2, termsDays: 15, state: 'issued', lines: [['Banner, 10x4 ft', '2', 1_600, 18]], payments: [[-1, 3_776, 'cash']] },
+    { number: 'PNS-006', customer: gupta, issued: -2, termsDays: 15, state: 'issued', lines: [['Banner, 10x4 ft', '2', 1_600, 18]], payments: [[-1, 2_000, 'cash']] },
     { number: 'PNS-007', customer: delhiBakers, issued: 0, termsDays: 30, state: 'draft', lines: [['Festive standee', '3', 2_200, 18]], payments: [] },
   ];
 

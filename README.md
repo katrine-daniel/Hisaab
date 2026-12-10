@@ -2,7 +2,7 @@
 
 Invoice tracking for small businesses in India. Upload bills, see what is paid, due or overdue, remind customers before they are late, and export a GST-ready report for your accountant.
 
-> **Status:** early development. The invoice rules (GST, payment status, dashboard totals) are built and tested; the API and web app are being added next. See the [roadmap](#roadmap).
+> **Status:** early development. The invoice rules, database and a read-only API are built and tested; the web app is next. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -24,7 +24,7 @@ A shop, workshop or agency with a handful of people loses hours every week to in
 ```
 packages/core   Invoice rules shared by the API and the web app (no I/O, fully unit-tested)
 packages/db     Database schema, migrations and demo seed (Prisma + PostgreSQL)
-apps/api        REST API (NestJS)                                    — next
+apps/api        REST API (NestJS)
 apps/web        Web app (Next.js)                                    — next
 ```
 
@@ -47,11 +47,31 @@ npm run lint
 npm run typecheck
 ```
 
+### Run the API with demo data
+
+Needs a PostgreSQL database.
+
+```bash
+export DATABASE_URL=postgresql://user:password@localhost:5432/hisaab
+npm run build
+npm run migrate:deploy -w @hisaab/db
+npm run seed -w @hisaab/db          # a fictional print shop with invoices in every status
+npm start -w @hisaab/api            # http://localhost:4000/api
+```
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/health` | `{ "status": "ok" }` |
+| `GET /api/invoices?status=overdue` | Invoices with status, GST totals, balance due and days overdue. `status` is optional |
+| `GET /api/invoices/summary` | Outstanding, overdue and collected amounts (in paise) and a count per status |
+
+Both invoice endpoints take an optional `today=YYYY-MM-DD`; by default it is today's date in India.
+
 ## Roadmap
 
 1. **Foundations** — monorepo, invoice rules, CI ✅
 2. **Database** — businesses, customers, invoices, line items and payments ✅
-3. **API** — list, create and update invoices; dashboard summary
+3. **API** — invoice list with status filter and dashboard summary ✅ (create/update next)
 4. **Web app** — invoice list and dashboard
 5. **Upload and auto-fill** from PDF, then photos
 6. **Reminders** by email, then WhatsApp
