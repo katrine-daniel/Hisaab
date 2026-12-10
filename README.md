@@ -2,7 +2,7 @@
 
 Invoice tracking for small businesses in India. Upload bills, see what is paid, due or overdue, remind customers before they are late, and export a GST-ready report for your accountant.
 
-> **Status:** early development. The invoice rules, database and a read-only API are built and tested; the web app is next. See the [roadmap](#roadmap).
+> **Status:** early development. The invoice rules, database, a read-only API and the invoice dashboard are built and tested. Creating and editing invoices comes next. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -25,7 +25,7 @@ A shop, workshop or agency with a handful of people loses hours every week to in
 packages/core   Invoice rules shared by the API and the web app (no I/O, fully unit-tested)
 packages/db     Database schema, migrations and demo seed (Prisma + PostgreSQL)
 apps/api        REST API (NestJS)
-apps/web        Web app (Next.js)                                    — next
+apps/web        Web app (Next.js + Tailwind)
 ```
 
 ### Rules in `@hisaab/core`
@@ -67,12 +67,22 @@ npm start -w @hisaab/api            # http://localhost:4000/api
 
 Both invoice endpoints take an optional `today=YYYY-MM-DD`; by default it is today's date in India.
 
+### Run the web app
+
+```bash
+npm run build
+npm start -w @hisaab/web                                   # http://localhost:3000, with demo data
+HISAAB_API_URL=http://localhost:4000/api npm start -w @hisaab/web   # with data from the API
+```
+
+Without `HISAAB_API_URL` (or if the API cannot be reached) the page shows a fictional demo business, and says so.
+
 ## Roadmap
 
 1. **Foundations** — monorepo, invoice rules, CI ✅
 2. **Database** — businesses, customers, invoices, line items and payments ✅
 3. **API** — invoice list with status filter and dashboard summary ✅ (create/update next)
-4. **Web app** — invoice list and dashboard
+4. **Web app** — invoice list and dashboard ✅
 5. **Upload and auto-fill** from PDF, then photos
 6. **Reminders** by email, then WhatsApp
 7. **GST report** export

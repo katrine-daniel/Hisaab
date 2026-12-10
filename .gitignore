@@ -28,3 +28,4 @@ test-results/
 
 # Generated Prisma client
 packages/db/src/generated/
+next-env.d.ts

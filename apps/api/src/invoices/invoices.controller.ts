@@ -1,8 +1,6 @@
-import { isValidISODate, todayIn, type InvoiceStatus, type ISODate } from '@hisaab/core';
+import { INVOICE_STATUSES, isInvoiceStatus, isValidISODate, todayIn, type InvoiceStatus, type ISODate } from '@hisaab/core';
 import { BadRequestException, Controller, Get, Inject, Query } from '@nestjs/common';
 import { InvoicesService } from './invoices.service';
-
-const STATUSES: readonly InvoiceStatus[] = ['draft', 'cancelled', 'paid', 'partially_paid', 'due', 'overdue'];
 
 @Controller('invoices')
 export class InvoicesController {
@@ -23,10 +21,8 @@ export class InvoicesController {
 
 function parseStatus(value: string | undefined): InvoiceStatus | undefined {
   if (value === undefined || value === '') return undefined;
-  if (!(STATUSES as readonly string[]).includes(value)) {
-    throw new BadRequestException(`status must be one of: ${STATUSES.join(', ')}`);
-  }
-  return value as InvoiceStatus;
+  if (!isInvoiceStatus(value)) throw new BadRequestException(`status must be one of: ${INVOICE_STATUSES.join(', ')}`);
+  return value;
 }
 
 function parseToday(value: string | undefined): ISODate {

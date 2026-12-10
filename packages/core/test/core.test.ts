@@ -6,6 +6,8 @@ import {
   formatINR,
   invoiceStatus,
   invoiceTotals,
+  invoiceView,
+  isInvoiceStatus,
   isValidISODate,
   lineTax,
   rupeesToPaise,
@@ -149,5 +151,21 @@ describe('summary', () => {
       collected: 136_000,
       counts: { draft: 1, cancelled: 0, paid: 1, partially_paid: 1, due: 0, overdue: 1 },
     });
+  });
+});
+
+describe('invoiceView', () => {
+  it('shows a draft with its totals but nothing owed', () => {
+    const v = invoiceView(invoice({ state: 'draft' }), '2026-12-20');
+    expect(v).toMatchObject({ status: 'draft', balanceDue: 0, daysOverdue: 0, totals: { total: 118_000 } });
+  });
+
+  it('shows an overdue invoice with its balance and days late', () => {
+    expect(invoiceView(invoice(), '2026-12-20')).toMatchObject({ status: 'overdue', balanceDue: 118_000, daysOverdue: 5 });
+  });
+
+  it('recognises status names', () => {
+    expect(isInvoiceStatus('partially_paid')).toBe(true);
+    expect(isInvoiceStatus('late')).toBe(false);
   });
 });
