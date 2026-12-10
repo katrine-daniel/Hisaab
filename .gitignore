@@ -7,9 +7,6 @@ dist/
 out/
 *.tsbuildinfo
 
-# Generated
-packages/db/src/generated/
-
 # Environment and secrets
 .env
 .env.*
@@ -28,3 +25,6 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+
+# Generated Prisma client
+packages/db/src/generated/
