@@ -23,7 +23,7 @@ A shop, workshop or agency with a handful of people loses hours every week to in
 
 ```
 packages/core   Invoice rules shared by the API and the web app (no I/O, fully unit-tested)
-packages/db     Database schema and seed data (Prisma + PostgreSQL)   — next
+packages/db     Database schema, migrations and demo seed (Prisma + PostgreSQL)
 apps/api        REST API (NestJS)                                    — next
 apps/web        Web app (Next.js)                                    — next
 ```
@@ -50,7 +50,7 @@ npm run typecheck
 ## Roadmap
 
 1. **Foundations** — monorepo, invoice rules, CI ✅
-2. **Database** — businesses, customers, invoices, line items and payments
+2. **Database** — businesses, customers, invoices, line items and payments ✅
 3. **API** — list, create and update invoices; dashboard summary
 4. **Web app** — invoice list and dashboard
 5. **Upload and auto-fill** from PDF, then photos
