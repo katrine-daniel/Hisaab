@@ -1,0 +1,29 @@
+import type { ISODate } from './types';
+
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** True for a real calendar date written as YYYY-MM-DD (rejects 2026-02-30). */
+export function isValidISODate(value: string): value is ISODate {
+  const match = ISO_DATE.exec(value);
+  if (!match) return false;
+  const [, y, m, d] = match.map(Number) as [number, number, number, number];
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+function toUtcMs(date: ISODate): number {
+  if (!isValidISODate(date)) throw new RangeError(`Not a valid date: ${date}`);
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+  return Date.UTC(y, m - 1, d);
+}
+
+/** Whole days from `from` to `to`; negative when `to` is earlier. */
+export function daysBetween(from: ISODate, to: ISODate): number {
+  return Math.round((toUtcMs(to) - toUtcMs(from)) / DAY_MS);
+}
+
+/** Today's date in the given IANA time zone (India by default), as YYYY-MM-DD. */
+export function todayIn(timeZone = 'Asia/Kolkata', now: Date = new Date()): ISODate {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
