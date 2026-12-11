@@ -1,6 +1,6 @@
-// Hisaab database schema.
+// InvoiceDesk database schema.
 // Money is stored in paise (Int), dates without time as DATE, and payment status is never stored:
-// it is derived from the invoice and its payments by @hisaab/core.
+// it is derived from the invoice and its payments by @invoicedesk/core.
 
 generator client {
   provider     = "prisma-client"
@@ -13,7 +13,7 @@ datasource db {
   provider = "postgresql"
 }
 
-/// A business using Hisaab. Every other record belongs to exactly one business.
+/// A business using InvoiceDesk. Every other record belongs to exactly one business.
 model Business {
   id        String     @id @default(cuid())
   name      String

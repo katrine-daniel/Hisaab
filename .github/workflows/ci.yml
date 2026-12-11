@@ -39,17 +39,17 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_USER: hisaab
-          POSTGRES_PASSWORD: hisaab
-          POSTGRES_DB: hisaab
+          POSTGRES_USER: invoicedesk
+          POSTGRES_PASSWORD: invoicedesk
+          POSTGRES_DB: invoicedesk
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U hisaab"
+          --health-cmd "pg_isready -U invoicedesk"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql://hisaab:hisaab@localhost:5432/hisaab
+      DATABASE_URL: postgresql://invoicedesk:invoicedesk@localhost:5432/invoicedesk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,9 +59,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Apply migrations
-        run: npm run migrate:deploy -w @hisaab/db
+        run: npm run migrate:deploy -w @invoicedesk/db
       - name: Seed demo data
-        run: npm run seed -w @hisaab/db
+        run: npm run seed -w @invoicedesk/db
       - name: Query the API
         run: |
           PORT=4000 node apps/api/dist/main.js &

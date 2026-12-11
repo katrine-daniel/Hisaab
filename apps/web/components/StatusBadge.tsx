@@ -1,4 +1,4 @@
-import type { InvoiceStatus } from '@hisaab/core';
+import type { InvoiceStatus } from '@invoicedesk/core';
 import { STATUS_LABELS } from '../lib/format';
 
 const STYLES: Record<InvoiceStatus, string> = {

@@ -1,8 +1,8 @@
 {
-  "name": "@hisaab/db",
+  "name": "@invoicedesk/db",
   "version": "0.1.0",
   "private": true,
-  "description": "Hisaab database schema, client and seed data (Prisma + PostgreSQL).",
+  "description": "InvoiceDesk database schema, client and seed data (Prisma + PostgreSQL).",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -16,7 +16,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@hisaab/core": "0.1.0",
+    "@invoicedesk/core": "0.1.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1"
   },

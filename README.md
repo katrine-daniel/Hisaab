@@ -1,4 +1,4 @@
-# Hisaab
+# InvoiceDesk
 
 Invoice tracking for small businesses in India. Upload bills, see what is paid, due or overdue, remind customers before they are late, and export a GST-ready report for your accountant.
 
@@ -6,7 +6,7 @@ Invoice tracking for small businesses in India. Upload bills, see what is paid, 
 
 ## Why
 
-A shop, workshop or agency with a handful of people loses hours every week to invoices: bills arrive as WhatsApp photos, email PDFs and paper, nobody is sure which ones are paid, customers need chasing, and every month someone retypes it all into Excel for GST. Hisaab keeps every invoice in one place and does that bookkeeping for you.
+A shop, workshop or agency with a handful of people loses hours every week to invoices: bills arrive as WhatsApp photos, email PDFs and paper, nobody is sure which ones are paid, customers need chasing, and every month someone retypes it all into Excel for GST. InvoiceDesk keeps every invoice in one place and does that bookkeeping for you.
 
 ## What it will do
 
@@ -28,7 +28,7 @@ apps/api        REST API (NestJS)
 apps/web        Web app (Next.js + Tailwind)
 ```
 
-### Rules in `@hisaab/core`
+### Rules in `@invoicedesk/core`
 
 - **Money is stored in paise** (whole numbers), so totals never pick up floating-point errors.
 - **GST per line**: intra-state supplies split tax into CGST and SGST (the odd paisa goes to SGST so the two always add up); inter-state supplies charge IGST.
@@ -52,11 +52,11 @@ npm run typecheck
 Needs a PostgreSQL database.
 
 ```bash
-export DATABASE_URL=postgresql://user:password@localhost:5432/hisaab
+export DATABASE_URL=postgresql://user:password@localhost:5432/invoicedesk
 npm run build
-npm run migrate:deploy -w @hisaab/db
-npm run seed -w @hisaab/db          # a fictional print shop with invoices in every status
-npm start -w @hisaab/api            # http://localhost:4000/api
+npm run migrate:deploy -w @invoicedesk/db
+npm run seed -w @invoicedesk/db          # a fictional print shop with invoices in every status
+npm start -w @invoicedesk/api            # http://localhost:4000/api
 ```
 
 | Endpoint | Returns |
@@ -71,11 +71,11 @@ Both invoice endpoints take an optional `today=YYYY-MM-DD`; by default it is tod
 
 ```bash
 npm run build
-npm start -w @hisaab/web                                   # http://localhost:3000, with demo data
-HISAAB_API_URL=http://localhost:4000/api npm start -w @hisaab/web   # with data from the API
+npm start -w @invoicedesk/web                                   # http://localhost:3000, with demo data
+INVOICEDESK_API_URL=http://localhost:4000/api npm start -w @invoicedesk/web   # with data from the API
 ```
 
-Without `HISAAB_API_URL` (or if the API cannot be reached) the page shows a fictional demo business, and says so.
+Without `INVOICEDESK_API_URL` (or if the API cannot be reached) the page shows a fictional demo business, and says so.
 
 ## Roadmap
 

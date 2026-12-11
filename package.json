@@ -1,5 +1,5 @@
 {
-  "name": "hisaab",
+  "name": "invoicedesk",
   "version": "0.1.0",
   "private": true,
   "description": "Invoice tracking for small businesses: upload bills, track dues, send reminders and export GST reports.",

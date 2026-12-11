@@ -1,4 +1,4 @@
-import { createPrismaClient, type PrismaClient } from '@hisaab/db';
+import { createPrismaClient, type PrismaClient } from '@invoicedesk/db';
 import { Inject, Module, type OnApplicationShutdown } from '@nestjs/common';
 import { INVOICE_SOURCE, PRISMA, PrismaInvoiceSource } from './invoice-source';
 import { InvoicesController } from './invoices.controller';

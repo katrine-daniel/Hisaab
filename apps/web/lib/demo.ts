@@ -1,4 +1,4 @@
-import { todayIn, type Invoice, type InvoiceLine, type ISODate, type Payment } from '@hisaab/core';
+import { todayIn, type Invoice, type InvoiceLine, type ISODate, type Payment } from '@invoicedesk/core';
 
 /** Adds days to a YYYY-MM-DD date. */
 export function addDays(date: ISODate, days: number): ISODate {
