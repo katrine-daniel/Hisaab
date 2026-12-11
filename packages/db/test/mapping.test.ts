@@ -1,4 +1,4 @@
-import { invoiceStatus, invoiceTotals } from '@hisaab/core';
+import { invoiceStatus, invoiceTotals } from '@invoicedesk/core';
 import { Prisma } from '../src/generated/prisma/client';
 import { describe, expect, it } from 'vitest';
 import { fromISODate, toCoreInvoice, toISODate, type InvoiceWithDetails } from '../src/mapping';

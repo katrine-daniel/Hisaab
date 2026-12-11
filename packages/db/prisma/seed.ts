@@ -2,9 +2,9 @@
  * Demo data: one business in Haryana with a mix of paid, part-paid, due, overdue and draft invoices.
  * Dates are relative to today so the demo always shows every status. All names are fictional.
  *
- *   DATABASE_URL=postgresql://... npm run seed -w @hisaab/db
+ *   DATABASE_URL=postgresql://... npm run seed -w @invoicedesk/db
  */
-import { todayIn } from '@hisaab/core';
+import { todayIn } from '@invoicedesk/core';
 import { createPrismaClient, fromISODate, type InvoiceState, type PaymentMethod } from '../src';
 
 const prisma = createPrismaClient();

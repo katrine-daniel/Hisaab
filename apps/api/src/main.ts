@@ -9,7 +9,7 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
   const port = Number(process.env.PORT ?? 4000);
   await app.listen(port);
-  console.log(`Hisaab API listening on http://localhost:${port}/api`);
+  console.log(`InvoiceDesk API listening on http://localhost:${port}/api`);
 }
 
 void bootstrap();

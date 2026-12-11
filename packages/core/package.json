@@ -1,8 +1,8 @@
 {
-  "name": "@hisaab/core",
+  "name": "@invoicedesk/core",
   "version": "0.1.0",
   "private": true,
-  "description": "Invoice rules shared by the Hisaab API and web app: GST totals, payment status and summaries.",
+  "description": "Invoice rules shared by the InvoiceDesk API and web app: GST totals, payment status and summaries.",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

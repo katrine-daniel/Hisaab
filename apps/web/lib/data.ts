@@ -1,8 +1,8 @@
-import { invoiceView, summarize, todayIn, type InvoiceSummary, type InvoiceView, type ISODate } from '@hisaab/core';
+import { invoiceView, summarize, todayIn, type InvoiceSummary, type InvoiceView, type ISODate } from '@invoicedesk/core';
 import { demoInvoices } from './demo';
 
 export interface Dashboard {
-  /** Where the numbers came from: the Hisaab API, or built-in demo data. */
+  /** Where the numbers came from: the InvoiceDesk API, or built-in demo data. */
   source: 'api' | 'demo';
   /** Why demo data is shown, when the API was configured but could not be used. */
   notice?: string;

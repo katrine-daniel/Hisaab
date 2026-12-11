@@ -1,5 +1,5 @@
-import type { Invoice } from '@hisaab/core';
-import { invoiceDetails, toCoreInvoice, type PrismaClient } from '@hisaab/db';
+import type { Invoice } from '@invoicedesk/core';
+import { invoiceDetails, toCoreInvoice, type PrismaClient } from '@invoicedesk/db';
 
 /** Where invoices come from. The API depends on this, so tests can swap in plain data. */
 export interface InvoiceSource {

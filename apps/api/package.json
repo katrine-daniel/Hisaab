@@ -1,8 +1,8 @@
 {
-  "name": "@hisaab/api",
+  "name": "@invoicedesk/api",
   "version": "0.1.0",
   "private": true,
-  "description": "Hisaab REST API.",
+  "description": "InvoiceDesk REST API.",
   "license": "MIT",
   "main": "dist/main.js",
   "scripts": {
@@ -13,8 +13,8 @@
     "dev": "tsc -p tsconfig.build.json --watch"
   },
   "dependencies": {
-    "@hisaab/core": "0.1.0",
-    "@hisaab/db": "0.1.0",
+    "@invoicedesk/core": "0.1.0",
+    "@invoicedesk/db": "0.1.0",
     "@nestjs/common": "11.2.12",
     "@nestjs/core": "11.2.12",
     "@nestjs/platform-express": "11.2.12",

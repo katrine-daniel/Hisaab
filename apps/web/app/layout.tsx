@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hisaab · Invoices',
+  title: 'InvoiceDesk · Invoices',
   description: 'Invoice tracking for small businesses: see what is paid, due and overdue.',
 };
 

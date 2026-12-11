@@ -1,8 +1,8 @@
 {
-  "name": "@hisaab/web",
+  "name": "@invoicedesk/web",
   "version": "0.1.0",
   "private": true,
-  "description": "Hisaab web app.",
+  "description": "InvoiceDesk web app.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
@@ -18,7 +18,7 @@
     "tailwindcss": "4.3.5"
   },
   "dependencies": {
-    "@hisaab/core": "0.1.0",
+    "@invoicedesk/core": "0.1.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

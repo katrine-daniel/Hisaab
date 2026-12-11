@@ -1,4 +1,4 @@
-import { formatINR, INVOICE_STATUSES, isInvoiceStatus, type InvoiceStatus } from '@hisaab/core';
+import { formatINR, INVOICE_STATUSES, isInvoiceStatus, type InvoiceStatus } from '@invoicedesk/core';
 import Link from 'next/link';
 import { StatusBadge } from '../components/StatusBadge';
 import { loadDashboard } from '../lib/data';
@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status: requested } = await searchParams;
   const status: InvoiceStatus | undefined = requested && isInvoiceStatus(requested) ? requested : undefined;
-  const { source, notice, invoices, summary } = await loadDashboard({ apiUrl: process.env.HISAAB_API_URL });
+  const { source, notice, invoices, summary } = await loadDashboard({ apiUrl: process.env.INVOICEDESK_API_URL });
   const shown = status ? invoices.filter((i) => i.status === status) : invoices;
   const tabs = INVOICE_STATUSES.filter((s) => summary.counts[s] > 0 || s === status);
 
@@ -17,7 +17,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold tracking-wide text-indigo-600">HISAAB</p>
+          <p className="text-sm font-semibold tracking-wide text-indigo-600">INVOICEDESK</p>
           <h1 className="text-2xl font-bold sm:text-3xl">Invoices</h1>
         </div>
         {source === 'demo' && (
